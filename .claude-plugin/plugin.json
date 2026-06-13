@@ -1,0 +1,14 @@
+{
+  "name": "perf-triage",
+  "displayName": "Perf Triage",
+  "version": "1.0.0",
+  "description": "Triage a runtime performance problem in a running web app (100% CPU, jank, freeze, slow interaction) by capturing a real CPU profile over the Chrome DevTools Protocol and diagnosing from it, not from source-reading.",
+  "author": {
+    "name": "Saumya Pandey",
+    "url": "https://github.com/iamsaumya"
+  },
+  "homepage": "https://github.com/iamsaumya/perf-triage#readme",
+  "repository": "https://github.com/iamsaumya/perf-triage",
+  "license": "MIT",
+  "keywords": ["performance", "profiling", "chrome-devtools-protocol", "cpu", "debugging", "skill"]
+}

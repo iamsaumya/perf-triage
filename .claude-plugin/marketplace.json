@@ -1,0 +1,24 @@
+{
+  "name": "perf-triage",
+  "owner": {
+    "name": "Saumya Pandey"
+  },
+  "description": "A browser runtime performance-triage skill for Claude Code.",
+  "plugins": [
+    {
+      "name": "perf-triage",
+      "source": ".",
+      "displayName": "Perf Triage",
+      "version": "1.0.0",
+      "description": "Triage a runtime performance problem in a running web app by capturing a real CPU profile over the Chrome DevTools Protocol and diagnosing from it.",
+      "author": {
+        "name": "Saumya Pandey"
+      },
+      "homepage": "https://github.com/iamsaumya/perf-triage#readme",
+      "repository": "https://github.com/iamsaumya/perf-triage",
+      "license": "MIT",
+      "keywords": ["performance", "profiling", "chrome-devtools-protocol", "cpu", "debugging"],
+      "category": "debugging"
+    }
+  ]
+}
