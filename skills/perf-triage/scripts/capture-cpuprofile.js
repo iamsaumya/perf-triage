@@ -13,8 +13,12 @@
 // reload and profile (e.g. to capture an on-load spike).
 
 const fs = require('fs');
-let WebSocket = global.WebSocket;
-try { if (!WebSocket) WebSocket = require('ws'); } catch { /* Node 21+ has global WebSocket */ }
+// MUST prefer the `ws` package. The built-in global.WebSocket (undici, Node 21+) ignores
+// maxPayload and caps message size, so it aborts the socket (code 1006) mid-transfer when
+// Profiler.stop returns a multi-MB profile — a silent hang. `require('ws')` resolves from
+// this file's directory; run from / copy into a dir with `ws` installed (`npm i ws`).
+let WebSocket, usingWsPkg = false;
+try { WebSocket = require('ws'); usingWsPkg = true; } catch { WebSocket = global.WebSocket; }
 
 function arg(name, fallback) {
   const i = process.argv.indexOf(`--${name}`);
@@ -37,14 +41,16 @@ const hasText = (text) =>
 (async () => {
   try {
     if (!URL_ARG) throw new Error('--url is required');
+    if (!WebSocket) throw new Error('No WebSocket available — `npm i ws` in this directory');
+    if (!usingWsPkg) throw new Error(
+      "the `ws` package is not resolvable from this script's directory — the built-in WebSocket " +
+      'drops the socket (code 1006) while transferring the profile. Run `npm i ws` here and retry.');
     const targets = await fetch(`http://localhost:${PORT}/json`).then((r) => r.json());
     const host = new URL(URL_ARG).host;
     const target =
       targets.filter((t) => t.type === 'page').find((t) => (t.url || '').includes(host)) ||
       targets.find((t) => t.type === 'page');
     if (!target) throw new Error(`no page target on :${PORT} — is Chrome running with --remote-debugging-port=${PORT}?`);
-
-    if (!WebSocket) throw new Error('No WebSocket available — run on Node 21+ (global WebSocket) or install ws: npm i ws');
     const ws = new WebSocket(target.webSocketDebuggerUrl, { maxPayload: 1024 * 1024 * 1024 });
     let nextId = 1;
     const pending = new Map();

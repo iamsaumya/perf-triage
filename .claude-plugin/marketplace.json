@@ -9,7 +9,7 @@
       "name": "perf-triage",
       "source": ".",
       "displayName": "Perf Triage",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Triage a runtime performance problem in a running web app by capturing a real CPU profile over the Chrome DevTools Protocol and diagnosing from it.",
       "author": {
         "name": "Saumya Pandey"

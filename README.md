@@ -43,16 +43,24 @@ claude --plugin-dir /path/to/perf-triage
 
 ## The bundled tooling
 
-- `skills/perf-triage/scripts/capture-cpuprofile.js` — connect to Chrome on a debug port, reload, drive the interaction, record a `.cpuprofile`.
+- `skills/perf-triage/scripts/capture-cpuprofile.js` — connect to Chrome on a debug port, reload, drive a **click** interaction (by button text), record a `.cpuprofile`.
   ```
   node capture-cpuprofile.js --url <appUrl> --trigger "<button text>" [--reset "<other tab>"] [--seconds 22] [--out spike.cpuprofile] [--port 9222]
   ```
-- `skills/perf-triage/scripts/parse-cpuprofile.js` — offline analysis (idle %, active CPU, self/inclusive time, active-CPU-per-second spike shape).
+- `skills/perf-triage/scripts/capture-scroll.js` — capture while an in-page rAF loop drives a **scroll** (the generic trigger for scroll jank / 100% CPU).
+  ```
+  node capture-scroll.js [--url <appUrl>] [--ready "<js expr>"] [--selector "<css>"] [--seconds 20] [--out scroll.cpuprofile] [--port 9222]
+  ```
+- `skills/perf-triage/scripts/parse-cpuprofile.js` — offline analysis of one profile (idle %, active CPU, self/inclusive time, active-CPU-per-second spike shape).
   ```
   node parse-cpuprofile.js <file.cpuprofile> [topN]
   ```
+- `skills/perf-triage/scripts/diff-cpuprofile.js` — A/B two profiles by **% of active CPU** + the absolute active-CPU headline (the honest before/after metric).
+  ```
+  node diff-cpuprofile.js <before.cpuprofile> <after.cpuprofile> [topN]
+  ```
 
-Both are generic — parameterized by URL, click targets, duration, and port. No app-, company-, or framework-specific assumptions.
+All are generic — parameterized by URL, interaction target, duration, and port. No app-, company-, or framework-specific assumptions. The capture scripts need the `ws` npm package resolvable from the script's directory (`npm i ws`); the built-in Node WebSocket silently drops multi-MB profile transfers.
 
 ## License
 
